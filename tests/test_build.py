@@ -287,3 +287,21 @@ class BuildIsReproducible(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LeadPage(unittest.TestCase):
+    """Página de captação do atendente de IA: o formulário precisa continuar
+    apontando para um destino e pedindo consentimento (LGPD)."""
+
+    PAGE = "atendente-ia.html"
+
+    def test_page_is_portuguese_and_in_sitemap(self):
+        html = read_root(self.PAGE)
+        self.assertIn('<html lang="pt-BR">', html)
+        self.assertIn("https://vitorsilva.page/" + self.PAGE, read_root("sitemap.xml"))
+
+    def test_form_has_endpoint_and_consent(self):
+        html = read_root(self.PAGE)
+        self.assertRegex(html, r"FORM_ENDPOINT = 'https://formsubmit\.co/ajax/[^']+'")
+        self.assertIn('id="consent"', html)
+        self.assertIn('name="_honey"', html)

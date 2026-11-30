@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atendente de IA no WhatsApp · teste 14 dias grátis · Vitor Silva</title>
+    <meta name="description" content="Um atendente de IA no WhatsApp do seu negócio: responde clientes 24h, agenda horários e passa para um humano quando precisa. Teste 14 dias sem pagar nada.">
+    <link rel="canonical" href="https://vitorsilva.page/atendente-ia.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vitorsilva.page/atendente-ia.html">
+    <meta property="og:title" content="Seu WhatsApp respondendo clientes 24h. Teste 14 dias grátis.">
+    <meta property="og:description" content="Atendente de IA para clínicas, consultórios, lojas e prestadores de serviço. Você só paga se aprovar.">
+    <meta property="og:image" content="https://vitorsilva.page/assets/vitor.jpg">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary">
+    <style>
+        :root {
+            --ink: #1b1d1f;
+            --muted: #5c6166;
+            --line: #e4e1da;
+            --paper: #faf8f4;
+            --card: #ffffff;
+            --accent: #0f6e4f;
+            --accent-soft: #e3f1eb;
+            --bubble-in: #ffffff;
+            --bubble-out: #dcf4e6;
+            --warn: #8a5a00;
+            --radius: 14px;
+            --max: 1080px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.6;
+            font-size: 17px;
+        }
+        a { color: var(--accent); }
+        .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+        /* Header */
+        header.top {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--line);
+        }
+        header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+        .brand { font-weight: 700; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; }
+        .brand span { color: var(--muted); font-weight: 400; }
+
+        .btn {
+            display: inline-block; text-decoration: none; cursor: pointer;
+            background: var(--accent); color: #fff; border: 0;
+            padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 16px;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(15, 110, 79, .25); }
+        .btn-sm { padding: 9px 16px; font-size: 15px; }
+        .btn-ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+
+        /* Hero */
+        .hero { padding: 64px 0 48px; }
+        .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+        .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 14px; padding: 5px 12px; border-radius: 999px; }
+        h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 18px; }
+        .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+        .checks { list-style: none; padding: 0; margin: 0 0 30px; }
+        .checks li { padding-left: 30px; position: relative; margin: 8px 0; }
+        .checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+        .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .fine { font-size: 14px; color: var(--muted); }
+
+        /* Chat example */
+        .phone {
+            background: #efeae2; border-radius: 26px; padding: 16px 14px 20px;
+            border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.08);
+        }
+        .phone-head { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; border-bottom: 1px solid rgba(0,0,0,.06); margin-bottom: 12px; }
+        .avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+        .phone-head b { display: block; font-size: 15px; }
+        .phone-head small { color: var(--muted); font-size: 12px; }
+        .msg {
+            max-width: 86%; padding: 8px 12px; border-radius: 10px; margin: 8px 0; font-size: 15px; line-height: 1.45;
+            box-shadow: 0 1px 1px rgba(0,0,0,.06);
+            opacity: 0; transform: translateY(6px); animation: pop .4s ease forwards;
+        }
+        .msg.in { background: var(--bubble-in); border-top-left-radius: 2px; }
+        .msg.out { background: var(--bubble-out); margin-left: auto; border-top-right-radius: 2px; }
+        .msg time { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
+        .msg:nth-child(2) { animation-delay: .2s; }
+        .msg:nth-child(3) { animation-delay: 1.0s; }
+        .msg:nth-child(4) { animation-delay: 1.8s; }
+        .msg:nth-child(5) { animation-delay: 2.6s; }
+        .msg:nth-child(6) { animation-delay: 3.4s; }
+        .msg:nth-child(7) { animation-delay: 4.2s; }
+        @keyframes pop { to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .msg { animation: none; opacity: 1; transform: none; } }
+        .phone-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+        /* Sections */
+        section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+        h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(27px, 3.6vw, 36px); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+        .sub { color: var(--muted); margin: 0 0 34px; max-width: 40em; }
+
+        .pain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .pain div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+        .pain b { display: block; font-size: 18px; margin-bottom: 6px; }
+        .pain p { margin: 0; color: var(--muted); font-size: 16px; }
+
+        .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+        .feature .ico { font-size: 26px; }
+        .feature h3 { font-size: 18px; margin: 10px 0 6px; }
+        .feature p { margin: 0; color: var(--muted); font-size: 16px; }
+
+        .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+        .steps li { counter-increment: step; position: relative; padding: 52px 20px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+        .steps li::before { content: counter(step); position: absolute; top: 16px; left: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+        .steps b { display: block; margin-bottom: 4px; }
+        .steps span { color: var(--muted); font-size: 16px; }
+
+        .offer { background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 32px; }
+        .offer table { width: 100%; border-collapse: collapse; margin: 20px 0 10px; font-size: 16px; }
+        .offer th, .offer td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+        .offer th { font-size: 14px; color: var(--muted); font-weight: 600; }
+        .offer td.hl { color: var(--accent); font-weight: 700; }
+        .offer s { color: var(--muted); }
+        .badge { display: inline-block; background: #fff4dc; color: var(--warn); font-weight: 700; font-size: 14px; padding: 5px 12px; border-radius: 999px; }
+
+        .about { display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: center; }
+        .about img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--card); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+        .about p { margin: 0 0 10px; }
+
+        details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 10px 0; }
+        summary { cursor: pointer; font-weight: 600; }
+        details p { color: var(--muted); margin: 10px 0 2px; }
+
+        /* Form */
+        .form-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start; }
+        form { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+        label small { font-weight: 400; color: var(--muted); }
+        input, select, textarea {
+            width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+            padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        textarea { min-height: 96px; resize: vertical; }
+        .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--muted); margin-top: 18px; }
+        .consent input { width: auto; margin-top: 4px; }
+        .hp { position: absolute; left: -9999px; }
+        form .btn { width: 100%; margin-top: 20px; font-size: 17px; }
+        .status { margin-top: 14px; font-size: 15px; }
+        .status.err { color: #a12a2a; }
+        .done { display: none; text-align: center; padding: 20px 6px; }
+        .done h3 { font-family: Georgia, serif; font-size: 26px; margin: 6px 0 10px; }
+        .done p { color: var(--muted); }
+
+        footer { padding: 36px 0 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+        @media (max-width: 900px) {
+            .hero .wrap, .form-wrap { grid-template-columns: 1fr; }
+            .grid4, .steps { grid-template-columns: 1fr 1fr; }
+            .pain { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 560px) {
+            body { font-size: 16px; }
+            .hero { padding-top: 36px; }
+            .grid4, .steps, .row { grid-template-columns: 1fr; }
+            .about { grid-template-columns: 1fr; text-align: center; }
+            .about img { margin: 0 auto; }
+            .offer { padding: 22px 16px; }
+            header.top .btn-sm { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="https://vitorsilva.page/index.pt.html">Vitor Silva <span>· Atendente de IA</span></a>
+        <a class="btn btn-sm" href="#testar">Quero testar grátis</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="wrap">
+            <div>
+                <span class="eyebrow">3 vagas de cliente fundador · dezembro</span>
+                <h1>Seu WhatsApp respondendo clientes 24h. Teste 14 dias sem pagar nada.</h1>
+                <p class="lead">Um atendente de IA no WhatsApp do seu negócio, para clínicas, consultórios, lojas e prestadores de serviço. Ele responde, agenda e chama você quando precisa. Você só paga se aprovar.</p>
+                <ul class="checks">
+                    <li>Responde dúvidas a qualquer hora, inclusive à noite e no fim de semana</li>
+                    <li>Agenda e confirma horários sem ninguém da equipe parar o que está fazendo</li>
+                    <li>Passa a conversa para um humano quando não sabe a resposta</li>
+                    <li>Usa a API oficial do WhatsApp, sem gambiarra que derruba o número</li>
+                </ul>
+                <div class="hero-cta">
+                    <a class="btn" href="#testar">Quero testar 14 dias grátis</a>
+                    <span class="fine">Leva 1 minuto. Eu respondo em até 1 dia útil.</span>
+                </div>
+            </div>
+
+            <div class="phone" aria-label="Exemplo de conversa com o atendente de IA">
+                <div class="phone-head">
+                    <div class="avatar">CS</div>
+                    <div><b>Clínica Sorriso (exemplo)</b><small>atendente automático</small></div>
+                </div>
+                <div class="msg in">Oi, vocês atendem sábado? Queria marcar uma limpeza<time>21:47</time></div>
+                <div class="msg out">Oi! Atendemos sábado das 8h às 12h. 😊 Para limpeza tenho este sábado (5/12) às 9h ou 10h30. Qual prefere?<time>21:47</time></div>
+                <div class="msg in">10h30</div>
+                <div class="msg out">Pronto, marquei sábado às 10h30. Na sexta eu te mando um lembrete. Precisa de mais alguma coisa?<time>21:48</time></div>
+                <div class="msg in">Aceita convênio?<time>21:48</time></div>
+                <div class="msg out">Essa eu passo para a nossa equipe confirmar com você amanhã cedo, combinado?<time>21:48</time></div>
+                <p class="phone-note">Conversa de exemplo. Nome e horários são fictícios.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <h2>Cliente sem resposta vira cliente do concorrente</h2>
+            <p class="sub">Quem manda mensagem quer resposta agora. Se ninguém responde, a pessoa pergunta para o próximo da lista.</p>
+            <div class="pain">
+                <div><b>Mensagem fora do horário</b><p>O cliente escreve às 21h. A resposta só sai no dia seguinte, quando ele já marcou em outro lugar.</p></div>
+                <div><b>Recepção sobrecarregada</b><p>As mesmas perguntas o dia inteiro: horário, preço, endereço, convênio. Enquanto isso, o telefone toca.</p></div>
+                <div><b>Faltas e esquecimentos</b><p>Ninguém tem tempo de confirmar cada horário um dia antes. A agenda fica com buracos.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <h2>O que o atendente faz</h2>
+            <p class="sub">Ele aprende com as informações do seu negócio: serviços, preços, horários, endereço e regras de agendamento.</p>
+            <div class="grid4">
+                <div class="feature"><div class="ico">💬</div><h3>Responde na hora</h3><p>Tira as dúvidas mais comuns em segundos, 24 horas por dia.</p></div>
+                <div class="feature"><div class="ico">📅</div><h3>Agenda e confirma</h3><p>Marca horários e manda lembrete antes, para reduzir faltas.</p></div>
+                <div class="feature"><div class="ico">🙋</div><h3>Chama um humano</h3><p>Quando não sabe ou o cliente pede, passa a conversa para você.</p></div>
+                <div class="feature"><div class="ico">📊</div><h3>Mostra o que perguntam</h3><p>Todo mês você recebe um resumo das perguntas mais frequentes.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <h2>Como funciona</h2>
+            <p class="sub">Sem contrato antes do teste e sem cartão de crédito.</p>
+            <ol class="steps">
+                <li><b>Conversa de 15 minutos</b><span>Você me conta como é o seu atendimento hoje.</span></li>
+                <li><b>Em até 7 dias está rodando</b><span>Eu configuro tudo no seu WhatsApp.</span></li>
+                <li><b>14 dias de teste grátis</b><span>Você usa com clientes de verdade e vê o resultado.</span></li>
+                <li><b>Aprovou? Contrato.</b><span>Não aprovou? Eu desligo e você não deve nada.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <div class="offer">
+                <span class="badge">Só para os 3 primeiros clientes</span>
+                <h2 style="margin-top:14px">Oferta de cliente fundador</h2>
+                <p class="sub" style="margin-bottom:0">Em troca, peço só a sua opinião sincera durante o teste.</p>
+                <table>
+                    <thead><tr><th></th><th>Preço normal</th><th>Cliente fundador</th></tr></thead>
+                    <tbody>
+                        <tr><td>Teste</td><td>14 dias grátis</td><td class="hl">14 dias grátis</td></tr>
+                        <tr><td>Implantação (paga só se aprovar)</td><td><s>R$ 1.500</s></td><td class="hl">R$ 750</td></tr>
+                        <tr><td>Mensalidade</td><td><s>R$ 597</s></td><td class="hl">R$ 397, congelada por 12 meses</td></tr>
+                        <tr><td>Mensagens incluídas por mês</td><td>até 3.000</td><td class="hl">até 3.000</td></tr>
+                    </tbody>
+                </table>
+                <p class="fine">Mensagens acima da franquia são repassadas pelo custo da Meta, sem acréscimo. Após aprovar o teste, há fidelidade mínima de 3 meses.</p>
+                <a class="btn" href="#testar">Quero uma das 3 vagas</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap about">
+            <img src="assets/vitor.jpg" alt="Vitor Silva" width="140" height="140" loading="lazy">
+            <div>
+                <h2>Quem faz</h2>
+                <p>Sou o Vitor, engenheiro de IA em Curitiba. Passei 14 anos em operações nos Correios e hoje faço pós-graduação em Machine Learning Engineering na FIAP.</p>
+                <p>Eu mesmo configuro e acompanho cada atendente. Você fala direto comigo, não com uma central.</p>
+                <p><a href="https://vitorsilva.page/index.pt.html">Ver meu portfólio</a> · <a href="https://linkedin.com/in/vitorsilva-aieng" rel="noopener">LinkedIn</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="wrap">
+            <h2>Perguntas frequentes</h2>
+            <details><summary>Preciso trocar de número?</summary><p>Em geral, não: na maioria dos casos dá para manter o mesmo número e continuar usando o WhatsApp no celular. Confirmo isso na primeira conversa, porque depende da sua conta.</p></details>
+            <details><summary>Tenho que pagar alguma coisa durante o teste?</summary><p>Não. Nos 14 dias de teste eu pago os custos de mensagens e de servidor. Você só paga a implantação se aprovar.</p></details>
+            <details><summary>E se o atendente responder errado?</summary><p>Ele só responde com as informações que você aprovou. Quando não sabe, passa para um humano. Você me avisa de qualquer resposta errada e eu corrijo.</p></details>
+            <details><summary>Como ficam os dados dos meus clientes (LGPD)?</summary><p>Os dados são seus. Eu trato só para prestar o serviço, não vendo nem uso para outro fim, e apago tudo ao fim do contrato. Isso fica escrito no contrato. Para clínicas, o atendente não pede sintomas nem dados de saúde.</p></details>
+            <details><summary>Atende fora de Curitiba?</summary><p>Sim. Tudo é feito à distância, por videochamada e WhatsApp.</p></details>
+            <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Até 7 dias depois da nossa conversa, desde que você me passe as informações do negócio e os acessos necessários.</p></details>
+        </div>
+    </section>
+
+    <section class="block" id="testar">
+        <div class="wrap form-wrap">
+            <div>
+                <h2>Quero testar 14 dias grátis</h2>
+                <p class="sub">Preencha em 1 minuto. Eu respondo em até 1 dia útil para marcar a conversa de 15 minutos.</p>
+                <p class="fine">Sem compromisso e sem cartão de crédito.</p>
+            </div>
+
+            <form id="lead-form" novalidate>
+                <div class="row">
+                    <div>
+                        <label for="nome">Seu nome</label>
+                        <input id="nome" name="nome" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label for="whatsapp">WhatsApp <small>(com DDD)</small></label>
+                        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(41) 99999-9999" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div>
+                        <label for="empresa">Nome do negócio</label>
+                        <input id="empresa" name="empresa" autocomplete="organization" required>
+                    </div>
+                    <div>
+                        <label for="email">E-mail <small>(opcional)</small></label>
+                        <input id="email" name="email" type="email" autocomplete="email">
+                    </div>
+                </div>
+                <div class="row">
+                    <div>
+                        <label for="segmento">Tipo de negócio</label>
+                        <select id="segmento" name="segmento" required>
+                            <option value="">Escolha</option>
+                            <option>Clínica ou consultório</option>
+                            <option>Odontologia</option>
+                            <option>Estética, salão ou barbearia</option>
+                            <option>Loja ou comércio</option>
+                            <option>Academia ou estúdio</option>
+                            <option>Imobiliária</option>
+                            <option>Prestador de serviço</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="volume">Mensagens por dia no WhatsApp</label>
+                        <select id="volume" name="volume" required>
+                            <option value="">Escolha</option>
+                            <option>Até 20</option>
+                            <option>De 20 a 50</option>
+                            <option>De 50 a 150</option>
+                            <option>Mais de 150</option>
+                            <option>Não sei</option>
+                        </select>
+                    </div>
+                </div>
+                <label for="cidade">Cidade</label>
+                <input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Curitiba">
+                <label for="dor">O que mais atrapalha o seu atendimento hoje? <small>(opcional)</small></label>
+                <textarea id="dor" name="dor" placeholder="Ex.: muita pergunta repetida, clientes que faltam, mensagem à noite sem resposta..."></textarea>
+
+                <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="origem" id="origem">
+
+                <label class="consent">
+                    <input type="checkbox" id="consent" name="consentimento" required>
+                    <span>Autorizo Vitor Silva a usar estes dados só para entrar em contato sobre o atendente de IA. Posso pedir a exclusão a qualquer momento.</span>
+                </label>
+
+                <button class="btn" type="submit" id="enviar">Quero testar grátis</button>
+                <p class="status" id="status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="done" id="done">
+                <div style="font-size:40px">✅</div>
+                <h3>Recebi, obrigado!</h3>
+                <p>Vou te chamar no WhatsApp em até 1 dia útil para marcar a conversa de 15 minutos.</p>
+                <p id="done-wa"></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>Vitor Silva · Curitiba/PR</span>
+        <span><a href="https://vitorsilva.page/index.pt.html">vitorsilva.page</a></span>
+    </div>
+</footer>
+
+<script>
+(function () {
+    /* ===== CONFIGURAÇÃO =====
+       FORM_ENDPOINT: o FormSubmit entrega cada envio por e-mail, sem servidor.
+       No 1º envio ele manda um e-mail de ativação; clique no link para ativar.
+       Depois da ativação ele mostra um endereço aleatório: troque o e-mail
+       abaixo por esse código para não deixar o e-mail visível no site.
+       WHATSAPP: seu número só com dígitos (55 + DDD + número). Vazio = sem botão. */
+    var FORM_ENDPOINT = 'https://formsubmit.co/ajax/vitor_diogo89@hotmail.com';
+    var WHATSAPP = '';
+
+    var form = document.getElementById('lead-form');
+    var statusEl = document.getElementById('status');
+    var button = document.getElementById('enviar');
+
+    // Guarda a origem do clique (ex.: ?utm_source=linkedin&utm_campaign=fundador)
+    try {
+        var params = new URLSearchParams(location.search);
+        var origem = ['utm_source', 'utm_medium', 'utm_campaign']
+            .map(function (k) { return params.get(k); })
+            .filter(Boolean).join(' / ');
+        document.getElementById('origem').value = origem || document.referrer || 'direto';
+    } catch (e) { /* navegador antigo: segue sem origem */ }
+
+    function digits(s) { return (s || '').replace(/\D/g, ''); }
+
+    function whatsappLink(data) {
+        if (!WHATSAPP) return '';
+        var text = 'Oi Vitor! Sou ' + data.nome + ', do(a) ' + data.empresa +
+                   ' (' + data.segmento + '). Quero testar o atendente de IA.';
+        return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    }
+
+    function fail(msg) {
+        statusEl.className = 'status err';
+        statusEl.textContent = msg;
+    }
+
+    form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        statusEl.textContent = '';
+
+        var fd = new FormData(form);
+        var data = {};
+        fd.forEach(function (v, k) { data[k] = typeof v === 'string' ? v.trim() : v; });
+
+        if (data._honey) return; // robô
+        if (!data.nome || !data.empresa || !data.segmento || !data.volume) {
+            return fail('Preencha nome, negócio, tipo de negócio e mensagens por dia.');
+        }
+        if (digits(data.whatsapp).length < 10) {
+            return fail('Confira o WhatsApp: coloque o DDD e o número.');
+        }
+        if (!document.getElementById('consent').checked) {
+            return fail('Marque a autorização para eu poder entrar em contato.');
+        }
+
+        data._subject = 'Novo lead: ' + data.empresa + ' (' + data.segmento + ')';
+        data._template = 'table';
+        data._captcha = 'false';
+        data.consentimento = 'sim, em ' + new Date().toLocaleString('pt-BR');
+
+        button.disabled = true;
+        button.textContent = 'Enviando...';
+
+        fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+            if (!res.ok || String(res.body.success) === 'false') throw new Error(res.body.message || 'erro');
+            form.style.display = 'none';
+            document.getElementById('done').style.display = 'block';
+            var wa = whatsappLink(data);
+            if (wa) {
+                document.getElementById('done-wa').innerHTML =
+                    '<a class="btn btn-ghost" href="' + wa + '" target="_blank" rel="noopener">Prefere adiantar? Me chame no WhatsApp</a>';
+            }
+            if (window.gtag) window.gtag('event', 'generate_lead');
+        })
+        .catch(function () {
+            button.disabled = false;
+            button.textContent = 'Quero testar grátis';
+            var wa = whatsappLink(data);
+            fail(wa
+                ? 'Não consegui enviar agora. Tente de novo ou me chame direto no WhatsApp.'
+                : 'Não consegui enviar agora. Tente de novo em alguns minutos.');
+            if (wa) {
+                var a = document.createElement('a');
+                a.href = wa; a.target = '_blank'; a.rel = 'noopener';
+                a.textContent = ' Abrir WhatsApp';
+                statusEl.appendChild(a);
+            }
+        });
+    });
+})();
+</script>
+</body>
+</html>
