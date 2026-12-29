@@ -316,7 +316,7 @@ def main():
             'Me enfoco en sistemas observables, con degradación elegante y fáciles de mantener. Construyo soluciones para resolver el problema de negocio real, no solo el desafío técnico.'
         ),
         
-        '14 Years': ('15+ Anos', '15+ Años'),
+        '14 Years': ('14 Anos', '14 Años'),
         'Operations and reliability mindset': ('Mentalidade de operação e confiabilidade', 'Mentalidad de operación y confiabilidad'),
         'AI Systems': ('Sistemas de IA', 'Sistemas de IA'),
         'Agents, RAG, orchestration, data pipelines': ('Agentes, RAG, orquestração, pipelines de dados', 'Agentes, RAG, orquestración, pipelines de datos'),
@@ -650,6 +650,240 @@ def main():
     'People led, covering the supervisor': (
         'Pessoas lideradas, cobrindo o supervisor',
         'Personas lideradas, cubriendo al supervisor'
+    ),
+    # Theme toggle and header label
+    '<span class="brand-sub">FULL STACK · AI</span>': (
+        '<span class="brand-sub">FULL STACK · IA</span>',
+        '<span class="brand-sub">FULL STACK · IA</span>'
+    ),
+    'aria-label="Toggle light or dark theme"': (
+        'aria-label="Alternar tema claro ou escuro"',
+        'aria-label="Alternar tema claro u oscuro"'
+    ),
+    # Project cards rewritten from repository evidence
+    '01 · FINTECH · PERSONAL FINANCE': (
+        '01 · FINTECH · FINANÇAS PESSOAIS',
+        '01 · FINTECH · FINANZAS PERSONALES'
+    ),
+    'Personal finance is spread across spreadsheets and apps, with little guidance and no single view of where the money goes.': (
+        'As finanças pessoais ficam espalhadas entre planilhas e apps, com pouca orientação e sem uma visão única de para onde o dinheiro vai.',
+        'Las finanzas personales quedan repartidas entre hojas de cálculo y apps, con poca orientación y sin una vista única de adónde va el dinero.'
+    ),
+    'MestreGrana architecture': (
+        'Arquitetura do MestreGrana',
+        'Arquitectura de MestreGrana'
+    ),
+    'The user works in a Streamlit app. App services call an LLM client with retry and provider fallback, a data layer over Neon Postgres, MongoDB and CSV, and an audit log; the result comes back as an answer or report.': (
+        'O usuário trabalha em um app Streamlit. Os serviços do app chamam um cliente de LLM com retry e fallback entre provedores, uma camada de dados sobre Neon Postgres, MongoDB e CSV, e um log de auditoria; o resultado volta como resposta ou relatório.',
+        'El usuario trabaja en una app Streamlit. Los servicios de la app llaman a un cliente de LLM con reintentos y fallback entre proveedores, una capa de datos sobre Neon Postgres, MongoDB y CSV, y un log de auditoría; el resultado vuelve como respuesta o informe.'
+    ),
+    '>Streamlit app</text>': (
+        '>App Streamlit</text>',
+        '>App Streamlit</text>'
+    ),
+    '>Chat · voice · dashboard</text>': (
+        '>Chat · voz · dashboard</text>',
+        '>Chat · voz · dashboard</text>'
+    ),
+    '>App services</text>': (
+        '>Serviços do app</text>',
+        '>Servicios de la app</text>'
+    ),
+    '>Chat · reports · simulator</text>': (
+        '>Chat · relatórios · simulador</text>',
+        '>Chat · informes · simulador</text>'
+    ),
+    '>LLM client</text>': (
+        '>Cliente de LLM</text>',
+        '>Cliente de LLM</text>'
+    ),
+    '>Retry + fallback</text>': (
+        '>Retry + fallback</text>',
+        '>Reintentos + fallback</text>'
+    ),
+    '>Data layer</text>': (
+        '>Camada de dados</text>',
+        '>Capa de datos</text>'
+    ),
+    '>Neon · MongoDB · CSV</text>': (
+        '>Neon · MongoDB · CSV</text>',
+        '>Neon · MongoDB · CSV</text>'
+    ),
+    '>Audit log</text>': (
+        '>Log de auditoria</text>',
+        '>Log de auditoría</text>'
+    ),
+    '>LGPD data security</text>': (
+        '>Segurança de dados (LGPD)</text>',
+        '>Seguridad de datos (LGPD)</text>'
+    ),
+    '>Answer or report</text>': (
+        '>Resposta ou relatório</text>',
+        '>Respuesta o informe</text>'
+    ),
+    '>Shown in the app</text>': (
+        '>Exibido no app</text>',
+        '>Mostrado en la app</text>'
+    ),
+    'Chat assistant that calls Groq, Gemini or OpenAI through a retry-and-fallback chain, so one provider failing does not stop the answer.': (
+        'Assistente de chat que chama Groq, Gemini ou OpenAI por uma cadeia de retry e fallback, então a falha de um provedor não interrompe a resposta.',
+        'Asistente de chat que llama a Groq, Gemini u OpenAI mediante una cadena de reintentos y fallback, así que la caída de un proveedor no corta la respuesta.'
+    ),
+    'Persistence on Neon Postgres and MongoDB, with a CSV/JSON fallback when a database is unreachable.': (
+        'Persistência em Neon Postgres e MongoDB, com fallback para CSV/JSON quando um banco está inacessível.',
+        'Persistencia en Neon Postgres y MongoDB, con fallback a CSV/JSON cuando una base de datos no está disponible.'
+    ),
+    'Income statement and cash-flow reports, a simulator for 15+ financial products, an audit log and LGPD-oriented data security.': (
+        'Relatórios de DRE e fluxo de caixa, simulador de mais de 15 produtos financeiros, log de auditoria e segurança de dados voltada à LGPD.',
+        'Informes de estado de resultados y flujo de caja, simulador de más de 15 productos financieros, log de auditoría y seguridad de datos orientada a la LGPD.'
+    ),
+    '50+ tests': (
+        '50+ testes',
+        '50+ pruebas'
+    ),
+    'automated tests, three CI workflows and a Docker image.': (
+        'testes automatizados, três workflows de CI e uma imagem Docker.',
+        'pruebas automatizadas, tres workflows de CI y una imagen Docker.'
+    ),
+    'Multi-provider LLM chat with fallback': (
+        'Chat com LLM multi-provedor e fallback',
+        'Chat con LLM multiproveedor y fallback'
+    ),
+    '02 · EDTECH · AI ENGLISH TUTOR': (
+        '02 · EDTECH · TUTOR DE INGLÊS COM IA',
+        '02 · EDTECH · TUTOR DE INGLÉS CON IA'
+    ),
+    'Learners need conversation practice and immediate feedback outside a classroom.': (
+        'Quem estuda precisa praticar conversação e receber feedback imediato fora da sala de aula.',
+        'Quien estudia necesita practicar conversación y recibir feedback inmediato fuera del aula.'
+    ),
+    'A learner uses the Streamlit UI, which talks to a FastAPI backend. The backend reaches an LLM chain with provider fallback, a Supabase repository, and Whisper transcription with voice synthesis.': (
+        'O estudante usa a interface Streamlit, que fala com um backend FastAPI. O backend aciona uma cadeia de LLM com fallback entre provedores, um repositório Supabase e transcrição Whisper com síntese de voz.',
+        'El estudiante usa la interfaz Streamlit, que habla con un backend FastAPI. El backend usa una cadena de LLM con fallback entre proveedores, un repositorio Supabase y transcripción Whisper con síntesis de voz.'
+    ),
+    '>Learner</text>': (
+        '>Estudante</text>',
+        '>Estudiante</text>'
+    ),
+    '>Conversation practice</text>': (
+        '>Prática de conversação</text>',
+        '>Práctica de conversación</text>'
+    ),
+    '>Streamlit UI</text>': (
+        '>Interface Streamlit</text>',
+        '>Interfaz Streamlit</text>'
+    ),
+    '>Chat · study · tasks</text>': (
+        '>Chat · estudo · tarefas</text>',
+        '>Chat · estudio · tareas</text>'
+    ),
+    '>FastAPI backend</text>': (
+        '>Backend FastAPI</text>',
+        '>Backend FastAPI</text>'
+    ),
+    '>llm · study · tasks · transcription</text>': (
+        '>llm · estudo · tarefas · transcrição</text>',
+        '>llm · estudio · tareas · transcripción</text>'
+    ),
+    '>LLM chain with provider fallback</text>': (
+        '>Cadeia de LLM com fallback entre provedores</text>',
+        '>Cadena de LLM con fallback entre proveedores</text>'
+    ),
+    '>Supabase repository</text>': (
+        '>Repositório Supabase</text>',
+        '>Repositorio Supabase</text>'
+    ),
+    '>Whisper transcription + voice</text>': (
+        '>Transcrição Whisper + voz</text>',
+        '>Transcripción Whisper + voz</text>'
+    ),
+    'Chat practice with instant grammar correction, powered by a LangChain chain over Groq with fallback to other providers.': (
+        'Prática de conversa com correção gramatical instantânea, usando uma cadeia LangChain sobre Groq com fallback para outros provedores.',
+        'Práctica de conversación con corrección gramatical instantánea, con una cadena LangChain sobre Groq y fallback a otros proveedores.'
+    ),
+    'Speech: Whisper transcription, voice synthesis and pronunciation practice.': (
+        'Fala: transcrição com Whisper, síntese de voz e prática de pronúncia.',
+        'Habla: transcripción con Whisper, síntesis de voz y práctica de pronunciación.'
+    ),
+    'Gamification, plus 400+ automated tests and 13 CI workflows.': (
+        'Gamificação, mais de 400 testes automatizados e 13 workflows de CI.',
+        'Gamificación, más de 400 pruebas automatizadas y 13 workflows de CI.'
+    ),
+    'AI English tutor · private repository': (
+        'Tutor de inglês com IA · repositório privado',
+        'Tutor de inglés con IA · repositorio privado'
+    ),
+    'Clinical AI needs traceability: which model produced a prediction, from which data, with a verifiable audit trail.': (
+        'IA clínica precisa de rastreabilidade: qual modelo gerou a predição, a partir de quais dados, com uma trilha de auditoria verificável.',
+        'La IA clínica necesita trazabilidad: qué modelo generó la predicción, a partir de qué datos, con una pista de auditoría verificable.'
+    ),
+    'FastAPI, Python, PyTorch, scikit-learn, MLflow, MongoDB, Next.js 15, TypeScript': (
+        'FastAPI, Python, PyTorch, scikit-learn, MLflow, MongoDB, Next.js 15, TypeScript',
+        'FastAPI, Python, PyTorch, scikit-learn, MLflow, MongoDB, Next.js 15, TypeScript'
+    ),
+    'Clinical AI with audit trail': (
+        'IA clínica com trilha de auditoria',
+        'IA clínica con pista de auditoría'
+    ),
+    '240+ tests': (
+        '240+ testes',
+        '240+ pruebas'
+    ),
+    'automated tests, a hash-chained audit trail, data lineage and generated model cards.': (
+        'testes automatizados, trilha de auditoria encadeada por hash, linhagem de dados e model cards gerados.',
+        'pruebas automatizadas, pista de auditoría encadenada por hash, linaje de datos y model cards generadas.'
+    ),
+    'FastAPI, LangGraph, LangChain, Ollama, ChromaDB (RAG), MCP, Whisper, Flutter, SQLite, Docker': (
+        'FastAPI, LangGraph, LangChain, Ollama, ChromaDB (RAG), MCP, Whisper, Flutter, SQLite, Docker',
+        'FastAPI, LangGraph, LangChain, Ollama, ChromaDB (RAG), MCP, Whisper, Flutter, SQLite, Docker'
+    ),
+    '140+ tests': (
+        '140+ testes',
+        '140+ pruebas'
+    ),
+    "automated tests. Local models through Ollama, so personal data can stay on the user's machine.": (
+        'testes automatizados. Modelos locais via Ollama, então os dados pessoais podem ficar na máquina do usuário.',
+        'pruebas automatizadas. Modelos locales con Ollama, así que los datos personales pueden quedarse en la máquina del usuario.'
+    ),
+    '07 · WINE · RAG ASSISTANT': (
+        '07 · VINHOS · ASSISTENTE RAG',
+        '07 · VINOS · ASISTENTE RAG'
+    ),
+    'Choosing a wine from a large catalog is hard without a sommelier to ask.': (
+        'Escolher um vinho em um catálogo grande é difícil sem um sommelier para perguntar.',
+        'Elegir un vino en un catálogo grande es difícil sin un sumiller a quien preguntar.'
+    ),
+    'Python, LangChain, ChromaDB, Streamlit, FastAPI, Groq, Gemini, OpenAI': (
+        'Python, LangChain, ChromaDB, Streamlit, FastAPI, Groq, Gemini, OpenAI',
+        'Python, LangChain, ChromaDB, Streamlit, FastAPI, Groq, Gemini, OpenAI'
+    ),
+    'Digital sommelier with RAG': (
+        'Sommelier digital com RAG',
+        'Sumiller digital con RAG'
+    ),
+    '570 wines': (
+        '570 vinhos',
+        '570 vinos'
+    ),
+    'indexed in ChromaDB and searched with RAG. Three modes: chat, a LangChain agent with four tools, and a multi-LLM judge (still in progress).': (
+        'indexados no ChromaDB e consultados com RAG. Três modos: chat, um agente LangChain com quatro ferramentas e um juiz multi-LLM (ainda em andamento).',
+        'indexados en ChromaDB y consultados con RAG. Tres modos: chat, un agente LangChain con cuatro herramientas y un juez multi-LLM (aún en progreso).'
+    ),
+    'Next.js 16, TypeScript, Tailwind, FastAPI, Supabase Postgres (row-level security), n8n': (
+        'Next.js 16, TypeScript, Tailwind, FastAPI, Supabase Postgres (row-level security), n8n',
+        'Next.js 16, TypeScript, Tailwind, FastAPI, Supabase Postgres (row-level security), n8n'
+    ),
+    '600+ tests': (
+        '600+ testes',
+        '600+ pruebas'
+    ),
+    'automated tests. RAG copilot that validates its citations, per-clinic data isolation and an immutable, hash-chained audit log.': (
+        'testes automatizados. Copiloto RAG que valida as próprias citações, isolamento de dados por clínica e log de auditoria imutável encadeado por hash.',
+        'pruebas automatizadas. Copiloto RAG que valida sus propias citas, aislamiento de datos por clínica y log de auditoría inmutable encadenado por hash.'
+    ),
+    'Backend for a personal AI assistant: FastAPI, local Ollama models, Supabase memory and n8n workflows for Gmail, WhatsApp and Discord.': (
+        'Backend de um assistente pessoal de IA: FastAPI, modelos locais com Ollama, memória no Supabase e workflows n8n para Gmail, WhatsApp e Discord.',
+        'Backend de un asistente personal de IA: FastAPI, modelos locales con Ollama, memoria en Supabase y workflows n8n para Gmail, WhatsApp y Discord.'
     ),
     # Repositioning: junior full stack and AI developer
     '<title>Vitor Silva | Full Stack and AI Developer | Python, FastAPI, React</title>': (

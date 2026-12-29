@@ -6,24 +6,24 @@
   <a href="https://vitorsilva.page"><img src="https://img.shields.io/badge/Portfolio-vitorsilva.page-00ff41?style=for-the-badge&logo=vercel&logoColor=white" /></a>
   <a href="https://linkedin.com/in/vitorsilva-aieng"><img src="https://img.shields.io/badge/LinkedIn-vitorsilva--aieng-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
   <a href="https://github.com/vdfs89"><img src="https://img.shields.io/badge/GitHub-vdfs89-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <a href="mailto:vitor@vitorsilva.page"><img src="https://img.shields.io/badge/Email-Hire%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="mailto:mkmillhouse89@gmail.com"><img src="https://img.shields.io/badge/Email-Hire%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 </p>
 
 <p align="center">
-  <b>Building production-grade AI systems with LangGraph • FastAPI • Python • RAG • Multi-Agent Systems</b>
+  <b>Junior Full Stack &amp; AI Developer • Python • FastAPI • Next.js • LLM apps with RAG</b>
 </p>
 
 ---
 
 ## Hi, I'm Vitor Silva 👋
 
-### AI Software Engineer | LLM Engineering • Agentic AI • Backend Python
+### Junior Full Stack & AI Developer | Python • FastAPI • Next.js • LLM applications
 
-> I build AI systems that **don't break in production.**
+> I build applications with LLMs, and I care about what happens when a provider fails or an answer is wrong.
 
-Most AI projects die in the demo. Mine are designed for the part nobody likes to talk about: **reliability, governance, and not hallucinating in front of a real user.**
+My projects deal with the unglamorous parts: **retries and provider fallback, audit logs, data isolation and tests.**
 
-I bring **14 years of mission-critical operations** into modern AI engineering — someone who understands **LangGraph stateful orchestration and multi-LLM guardrails** *and* what it actually costs when a system fails at scale.
+I bring **14 years of operations experience** into software development, and I am moving into a junior full stack / AI developer role.
 
 📍 Curitiba, Brazil · **Open to international remote**
 
@@ -31,29 +31,29 @@ I bring **14 years of mission-critical operations** into modern AI engineering �
 
 ## 🚀 Anchor Projects
 
-### 💰 [MestreGrana — Multi-Agent Financial Platform](https://github.com/vdfs89/InvestimentoDIO)
-**Problem:** LLM hallucinations in high-stakes financial advice destroy trust and create legal exposure.
-**Solution:** Multi-LLM judge architecture where every output is audited before reaching the user.
-**Impact:** 4 specialized agents • 100% audited outputs • sub-200ms RAG retrieval • zero unvalidated responses in production
-**Stack:** `LangGraph` `FastAPI` `Python` `MongoDB` `RAG`
+### 💰 [MestreGrana — Personal Finance AI Assistant](https://github.com/vdfs89/InvestimentoDIO) · [live demo](https://mestregrana.streamlit.app/)
+**Problem:** Personal finance is spread across spreadsheets and apps, with little guidance and no single view of where the money goes.
+**Solution:** A Streamlit app with a chat assistant (with voice), a dashboard, income-statement and cash-flow reports and a simulator for 15+ financial products.
+**Impact:** LLM client that retries and falls back across Groq, Gemini and OpenAI • Neon Postgres and MongoDB repositories with a CSV/JSON fallback • audit log and LGPD-oriented data security • 50+ tests, 3 CI workflows, Docker
+**Stack:** `Streamlit` `Python` `Groq` `Gemini` `OpenAI` `PostgreSQL` `MongoDB` `Docker`
 
-### 🎓 [FluencyForge — Multi-Agent EdTech Platform](https://fluencyforge.streamlit.app/)
-**Problem:** Static learning paths fail to adapt to real user progress and context.
-**Solution:** Stateful LangGraph orchestrator with long-term memory and real-time RAG personalization.
-**Impact:** Dynamic curriculum generation • continuous context across sessions • multi-tool AI integration
-**Stack:** `LangGraph` `FastAPI` `RAG` `Vector DB` `Python`
+### 🎓 [FluencyForge — AI English Tutor](https://fluencyforge.streamlit.app/) *(private repository)*
+**Problem:** Learners need conversation practice and immediate feedback outside a classroom.
+**Solution:** Chat practice with instant grammar correction, speech (Whisper transcription, voice synthesis, pronunciation practice) and gamification, behind a FastAPI backend.
+**Impact:** LangChain chain over Groq with fallback to other providers • Supabase persistence • 400+ tests and 13 CI workflows
+**Stack:** `Streamlit` `FastAPI` `LangChain` `Groq` `Whisper` `Supabase`
 
-### 🧬 [Aether Oncology — Clinical ML Platform](https://github.com/vdfs89/Aether_Oncology)
-**Problem:** Oncology screening with manual processes creates delays and errors in critical decisions.
-**Solution:** ML pipeline for safe, auditable AI-assisted clinical triage.
-**Impact:** End-to-end ML pipeline • FastAPI backend • React + Flutter frontend • production-ready architecture
-**Stack:** `Python` `FastAPI` `PyTorch` `React` `Flutter` `MLOps`
+### 🧬 [Aether Oncology — Clinical AI Platform](https://github.com/vdfs89/Aether_Oncology)
+**Problem:** Clinical AI needs traceability: which model produced a prediction, from which data, with a verifiable audit trail.
+**Solution:** FastAPI backend with PyTorch and scikit-learn models tracked in MLflow, MongoDB storage and a Next.js 15 + TypeScript frontend.
+**Impact:** Hash-chained audit trail • data lineage and generated model cards • 240+ tests. Its own model card reports that the legacy model has no learnable signal (ROC-AUC 0.50), so it is a platform exercise, not a clinical result.
+**Stack:** `Python` `FastAPI` `PyTorch` `MLflow` `MongoDB` `Next.js` `TypeScript`
 
-### 🍷 [Harmoniz.AI — RAG Recommendation Engine](https://github.com/vdfs89/Harmoniz.AI)
-**Problem:** Generic product recommendations fail to capture nuanced user preferences.
-**Solution:** RAG-based generative AI engine with semantic search and LLM-powered curation.
-**Impact:** Semantic retrieval pipeline • LLM-scored recommendations • Streamlit + FastAPI interface
-**Stack:** `Python` `LangChain` `RAG` `ChromaDB` `FastAPI` `Streamlit`
+### 🍷 [Harmoniz.AI — RAG Digital Sommelier](https://github.com/vdfs89/Harmoniz.AI) · [live demo](https://harmonizai.streamlit.app/)
+**Problem:** Choosing a wine from a large catalog is hard without a sommelier to ask.
+**Solution:** RAG over a 570-wine catalog in ChromaDB, with three modes: chat, a LangChain agent with four tools, and a multi-LLM judge (GPT-4o-mini, Groq Llama, Gemini), which is still partially working.
+**Impact:** Streamlit UI over a FastAPI service • optional LangSmith tracing
+**Stack:** `Python` `LangChain` `ChromaDB` `FastAPI` `Streamlit`
 
 ### 📊 [RetentIA — Churn Prediction ML System](https://github.com/vdfs89/RetentIA)
 **Problem:** Customer churn detected too late to act.
@@ -72,15 +72,15 @@ I bring **14 years of mission-critical operations** into modern AI engineering �
 
 ### ⚙️ VektorWork — Privacy-First Multi-Agent Platform *(private repository)*
 **Problem:** AI tools for careers and freelancing send sensitive data, like CVs and expectations, to third-party clouds.
-**Solution:** Two isolated LangGraph pipelines behind a FastAPI gateway: a career mode that runs 100% local on Ollama, and a freelance mode on cloud inference.
-**Impact:** Local-first execution for personal data • a reviewer agent as the quality gate • Flutter and Electron clients
-**Stack:** `FastAPI` `LangGraph` `Ollama` `Flutter` `Playwright` `Docker`
+**Solution:** FastAPI backend with LangGraph agent graphs, local models on Ollama, ChromaDB retrieval (RAG), an MCP client, Whisper voice input and a Flutter app.
+**Impact:** Local-first execution for personal data • JWT auth and WebSockets • 140+ tests
+**Stack:** `FastAPI` `LangGraph` `Ollama` `ChromaDB` `Flutter` `Docker`
 
-### 🏥 [AIClinicOS — Clinic Management SaaS](https://ai-clinic-os.vercel.app/)
+### 🏥 [AIClinicOS — Clinic Management SaaS](https://ai-clinic-os.vercel.app/) *(private repository)*
 **Problem:** Modern clinics juggle patient data across disconnected tools, costing time on every appointment.
-**Solution:** Full-stack operating system for clinics with integrated scheduling, records, and AI-assisted workflows.
-**Impact:** Next.js app with server-side rendering • Supabase auth and persistence • live production deployment
-**Stack:** `Next.js` `TypeScript` `Tailwind` `Supabase`
+**Solution:** Clinic operating system: Next.js 16 + TypeScript frontend, FastAPI backend, Supabase Postgres with per-clinic row-level security and n8n workflows (WhatsApp reminders).
+**Impact:** RAG copilot that validates its own citations • ICD-10/11 support • immutable, hash-chained clinical audit log • 600+ tests. The repo documents its remaining pilot-stage gaps openly.
+**Stack:** `Next.js` `TypeScript` `FastAPI` `Supabase` `n8n`
 
 ### 🏢 [Rankium Systems — Multi-Tenant B2B Platform](https://rankiumsystems.com.br/)
 **Problem:** B2B service operations need one governed platform for leads, contracts and payments, with each organization's data kept apart.
@@ -105,7 +105,7 @@ I bring **14 years of mission-critical operations** into modern AI engineering �
 
 | Domain | Technologies |
 |---|---|
-| **AI & Agents** | LangGraph, LangChain, RAG, Multi-LLM Guardrails, Agentic AI |
+| **AI & Agents** | LangChain, LangGraph, RAG (ChromaDB), Ollama, multi-provider LLM fallback |
 | **Backend** | Python, FastAPI, Async, REST APIs |
 | **ML/MLOps** | PyTorch, Scikit-learn, MLflow, XGBoost, Docker |
 | **Databases** | PostgreSQL, MongoDB, ChromaDB, Vector DBs |
@@ -138,7 +138,7 @@ I bring **14 years of mission-critical operations** into modern AI engineering �
 ## 💬 Currently
 
 - 🔭 **B.Sc. Computer Science** (final year) + **Postgrad ML Engineering @ FIAP**
-- 🎯 Focused on: LangGraph production systems, AI governance, multi-LLM architectures
+- 🎯 Focused on: a junior full stack / AI developer role, remote
 - 🌎 **Open to:** International remote • AI Engineer • ML Engineer • Backend Python
 - 💼 **Hire me:** [vitorsilva.page](https://vitorsilva.page) • [LinkedIn](https://linkedin.com/in/vitorsilva-aieng)
 

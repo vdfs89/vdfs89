@@ -319,6 +319,59 @@ def main():
         'App em Next.js e TypeScript com Tailwind, usando Supabase para autenticação e persistência, publicado na Vercel.',
         'App en Next.js y TypeScript con Tailwind, usando Supabase para autenticación y persistencia, publicada en Vercel.'
     ),
+    # Project entries rewritten from repository evidence
+    'Personal-finance AI assistant with multi-provider LLM fallback, reports and an audit log.': (
+        'Assistente de IA para finanças pessoais com fallback entre provedores de LLM, relatórios e log de auditoria.',
+        'Asistente de IA para finanzas personales con fallback entre proveedores de LLM, informes y log de auditoría.'
+    ),
+    'Personal-finance assistant: chat with voice, dashboard, income-statement and cash-flow reports, and a product simulator.': (
+        'Assistente de finanças pessoais: chat com voz, dashboard, relatórios de DRE e fluxo de caixa e simulador de produtos.',
+        'Asistente de finanzas personales: chat con voz, dashboard, informes de estado de resultados y flujo de caja y simulador de productos.'
+    ),
+    'Streamlit app with an LLM client that retries and falls back across Groq, Gemini and OpenAI; Neon Postgres and MongoDB repositories with a CSV/JSON fallback; audit log and LGPD-oriented data security; Docker and three CI workflows.': (
+        'App Streamlit com um cliente de LLM que faz retry e fallback entre Groq, Gemini e OpenAI; repositórios em Neon Postgres e MongoDB com fallback para CSV/JSON; log de auditoria e segurança de dados voltada à LGPD; Docker e três workflows de CI.',
+        'App Streamlit con un cliente de LLM que reintenta y hace fallback entre Groq, Gemini y OpenAI; repositorios en Neon Postgres y MongoDB con fallback a CSV/JSON; log de auditoría y seguridad de datos orientada a la LGPD; Docker y tres workflows de CI.'
+    ),
+    'AI English tutor: conversation practice, instant grammar correction, speech and gamification.': (
+        'Tutor de inglês com IA: prática de conversação, correção gramatical instantânea, fala e gamificação.',
+        'Tutor de inglés con IA: práctica de conversación, corrección gramatical instantánea, habla y gamificación.'
+    ),
+    'Streamlit interface over a FastAPI backend (llm, study, tasks and transcription endpoints); a LangChain chain over Groq with fallback to other providers; Supabase persistence; Whisper transcription and voice synthesis; 400+ tests and 13 CI workflows.': (
+        'Interface Streamlit sobre um backend FastAPI (endpoints de llm, estudo, tarefas e transcrição); cadeia LangChain sobre Groq com fallback para outros provedores; persistência no Supabase; transcrição Whisper e síntese de voz; mais de 400 testes e 13 workflows de CI.',
+        'Interfaz Streamlit sobre un backend FastAPI (endpoints de llm, estudio, tareas y transcripción); cadena LangChain sobre Groq con fallback a otros proveedores; persistencia en Supabase; transcripción Whisper y síntesis de voz; más de 400 pruebas y 13 workflows de CI.'
+    ),
+    'Clinical AI platform with traceability: model cards, data lineage and a hash-chained audit trail.': (
+        'Plataforma de IA clínica com rastreabilidade: model cards, linhagem de dados e trilha de auditoria encadeada por hash.',
+        'Plataforma de IA clínica con trazabilidad: model cards, linaje de datos y pista de auditoría encadenada por hash.'
+    ),
+    'FastAPI backend with PyTorch and scikit-learn models tracked in MLflow, MongoDB storage, a Next.js 15 and TypeScript frontend, and 240+ tests.': (
+        'Backend FastAPI com modelos PyTorch e scikit-learn rastreados no MLflow, armazenamento em MongoDB, frontend em Next.js 15 e TypeScript e mais de 240 testes.',
+        'Backend FastAPI con modelos PyTorch y scikit-learn registrados en MLflow, almacenamiento en MongoDB, frontend en Next.js 15 y TypeScript y más de 240 pruebas.'
+    ),
+    'FastAPI backend with LangGraph agent graphs, local models on Ollama, ChromaDB retrieval (RAG), an MCP client, Whisper voice input, JWT auth and a Flutter app; 140+ tests.': (
+        'Backend FastAPI com grafos de agentes em LangGraph, modelos locais no Ollama, recuperação com ChromaDB (RAG), cliente MCP, entrada de voz com Whisper, autenticação JWT e app Flutter; mais de 140 testes.',
+        'Backend FastAPI con grafos de agentes en LangGraph, modelos locales en Ollama, recuperación con ChromaDB (RAG), cliente MCP, entrada de voz con Whisper, autenticación JWT y app Flutter; más de 140 pruebas.'
+    ),
+    'Digital sommelier: RAG over a 570-wine catalog, with chat, agent and multi-LLM judge modes.': (
+        'Sommelier digital: RAG sobre um catálogo de 570 vinhos, com modos de chat, agente e juiz multi-LLM.',
+        'Sumiller digital: RAG sobre un catálogo de 570 vinos, con modos de chat, agente y juez multi-LLM.'
+    ),
+    'ChromaDB vector store queried through LangChain; an agent with four tools; a judge mode comparing GPT-4o-mini, Groq Llama and Gemini (partially working); Streamlit UI over a FastAPI service.': (
+        'Base vetorial ChromaDB consultada via LangChain; agente com quatro ferramentas; modo juiz comparando GPT-4o-mini, Llama no Groq e Gemini (parcialmente funcional); interface Streamlit sobre um serviço FastAPI.',
+        'Base vectorial ChromaDB consultada con LangChain; agente con cuatro herramientas; modo juez que compara GPT-4o-mini, Llama en Groq y Gemini (parcialmente funcional); interfaz Streamlit sobre un servicio FastAPI.'
+    ),
+    'Next.js 16 and TypeScript frontend on Vercel; FastAPI backend; Supabase Postgres with per-clinic row-level security; n8n workflows (WhatsApp reminders); a RAG copilot that validates its citations; ICD-10/11 support; immutable hash-chained audit log; 600+ tests.': (
+        'Frontend em Next.js 16 e TypeScript na Vercel; backend FastAPI; Supabase Postgres com row-level security por clínica; workflows n8n (lembretes por WhatsApp); copiloto RAG que valida as próprias citações; suporte a CID-10/11; log de auditoria imutável encadeado por hash; mais de 600 testes.',
+        'Frontend en Next.js 16 y TypeScript en Vercel; backend FastAPI; Supabase Postgres con row-level security por clínica; workflows n8n (recordatorios por WhatsApp); copiloto RAG que valida sus propias citas; soporte de CIE-10/11; log de auditoría inmutable encadenado por hash; más de 600 pruebas.'
+    ),
+    'MestreGrana live demo [ LIVE ]': (
+        'MestreGrana com demo no ar [ LIVE ]',
+        'MestreGrana con demo en línea [ LIVE ]'
+    ),
+    'The flagship project is MESTREGRANA [ LIVE DEMO ] — a personal-finance assistant with chat and voice, reports and a product simulator. Its LLM client retries and falls back across Groq, Gemini and OpenAI, and the app keeps an audit log with LGPD-oriented data security. Other projects: Harmoniz.AI (RAG sommelier over ChromaDB), FluencyForge (AI English tutor, private repository), AIClinicOS (clinic platform with a RAG copilot), Rankium Systems (multi-tenant B2B platform), VektorWork (privacy-first multi-agent platform), Aether Oncology (clinical AI with audit trail), VITORIUM (MLOps for medical text) and Corpo em Ação (Flutter app). Check the Projects & Tech Stack section for details.': (
+        'O projeto principal é o MESTREGRANA [ DEMO NO AR ] — um assistente de finanças pessoais com chat e voz, relatórios e simulador de produtos. O cliente de LLM faz retry e fallback entre Groq, Gemini e OpenAI, e o app mantém um log de auditoria com segurança de dados voltada à LGPD. Outros projetos: Harmoniz.AI (sommelier RAG com ChromaDB), FluencyForge (tutor de inglês com IA, repositório privado), AIClinicOS (plataforma para clínicas com copiloto RAG), Rankium Systems (plataforma B2B multi-tenant), VektorWork (plataforma multiagente com privacidade em primeiro lugar), Aether Oncology (IA clínica com trilha de auditoria), VITORIUM (MLOps para texto médico) e Corpo em Ação (app Flutter). Veja a seção Projetos e Tech Stack para detalhes.',
+        'El proyecto principal es MESTREGRANA [ DEMO EN LÍNEA ] — un asistente de finanzas personales con chat y voz, informes y simulador de productos. Su cliente de LLM reintenta y hace fallback entre Groq, Gemini y OpenAI, y la app mantiene un log de auditoría con seguridad de datos orientada a la LGPD. Otros proyectos: Harmoniz.AI (sumiller RAG con ChromaDB), FluencyForge (tutor de inglés con IA, repositorio privado), AIClinicOS (plataforma para clínicas con copiloto RAG), Rankium Systems (plataforma B2B multi-tenant), VektorWork (plataforma multiagente con privacidad primero), Aether Oncology (IA clínica con pista de auditoría), VITORIUM (MLOps para texto médico) y Corpo em Ação (app Flutter). Consulta la sección Proyectos y Tech Stack para más detalles.'
+    ),
     }
 
     content = join_string_literals(content)

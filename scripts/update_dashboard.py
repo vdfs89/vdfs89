@@ -53,12 +53,10 @@ projects_replacement = r'''projetos: [
         categorias: ["ai"],
         descricao: "Edtech language learning platform with conversational agents, correction, and adaptive progression.",
         arquitetura: "Multi-agent system with tutor, evaluator, and curriculum planner roles; structured feedback pipeline by student level.",
-        stack: ["LangGraph", "FastAPI", "RAG", "Flutter"],
-        metricas: [{ k: "Status", v: "DESTAQUE" }],
+        stack: ["Streamlit", "FastAPI", "LangChain", "Groq", "Whisper", "Supabase"],
+        metricas: [{ k: "Status", v: "PRIVADO" }],
         diagrama: null,
-        links: [
-          { label: "Live Demo", url: "https://fluencyforge.streamlit.app/", solid: true }
-        ]
+        links: []
       },
       {
         nome: "TWINRANK AI",

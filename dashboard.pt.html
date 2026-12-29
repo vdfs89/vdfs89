@@ -1163,14 +1163,14 @@ const DADOS = {
   ultimoDeploy: {
     nome: "MestreGrana",
     status: "LIVE",
-    descricao: "Consultor financeiro multiagente — Orquestração LangGraph + juiz multi-LLM em produção.",
-    link: "https://mestregrana.com.br"
+    descricao: "Assistente de IA para finanças pessoais com fallback entre provedores de LLM, relatórios e log de auditoria.",
+    link: "https://mestregrana.streamlit.app/"
   },
 
   links: {
     linkedin:  "https://linkedin.com/in/vitorsilva",
-    github:    "https://github.com/vitorsilva",
-    portfolio: "https://vitorsilva.engineer",
+    github:    "https://github.com/vdfs89",
+    portfolio: "https://vitorsilva.page",
     email:     "mailto:mkmillhouse89@gmail.com"
   },
 
@@ -1275,31 +1275,31 @@ const DADOS = {
   projetos: [
       {
         nome: "MESTREGRANA",
-        tags: ["FLAGSHIP", "PRODUCTION"],
+        tags: ["FLAGSHIP", "FINTECH"],
         flagship: true,
         categorias: ["ai"],
-        descricao: "Consultor financeiro multiagente — consultoria financeira com agentes especializados e respostas auditadas.",
-        arquitetura: "Orquestração LangGraph coordenando agentes especializados; sistema de júri multi-LLM para guardrails de qualidade e segurança; RAG com embeddings para ancoragem na base de conhecimento; camada de governança e auditoria registrando e validando cada resposta antes da entrega.",
-        stack: ["LangGraph", "FastAPI", "Python", "RAG", "Multi-LLM", "MongoDB"],
+        descricao: "Assistente de finanças pessoais: chat com voz, dashboard, relatórios de DRE e fluxo de caixa e simulador de produtos.",
+        arquitetura: "App Streamlit com um cliente de LLM que faz retry e fallback entre Groq, Gemini e OpenAI; repositórios em Neon Postgres e MongoDB com fallback para CSV/JSON; log de auditoria e segurança de dados voltada à LGPD; Docker e três workflows de CI.",
+        stack: ["Streamlit", "Python", "Groq", "Gemini", "OpenAI", "MongoDB"],
         metricas: [
-          { k: "Latency p95", v: "< 2s" },
-          { k: "Uptime", v: "99.9%" },
-          { k: "Accuracy (judge)", v: "> 95%" }
+          { k: "Tests", v: "50+" },
+          { k: "CI workflows", v: "3" }
         ],
         diagrama: `┌─────────┐    ┌──────────────┐    ┌────────────────┐
-│  User   │───▶│   FastAPI    │───▶│   LangGraph    │
-└─────────┘    │   Gateway    │    │  Orchestrator  │
+│  User   │───▶│  Streamlit   │───▶│  App services  │
+└─────────┘    │     app      │    │ chat · reports │
                └──────────────┘    └───────┬────────┘
                        ┌───────────────────┼───────────────────┐
                        ▼                   ▼                   ▼
                ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-               │     RAG      │    │    Judge     │    │  Governance  │
-               │  Embeddings  │    │  Multi-LLM   │    │  & Auditing  │
+               │  LLM client  │    │  Data layer  │    │  Audit log   │
+               │   retry +    │    │ Neon · Mongo │    │  LGPD data   │
+               │   fallback   │    │  · CSV/JSON  │    │   security   │
                └──────┬───────┘    └──────┬───────┘    └──────┬───────┘
                       └───────────────────┼───────────────────┘
                                           ▼
                                 ┌──────────────────┐
-                                │ Validated Answer │
+                                │ Answer or report │
                                 └──────────────────┘`,
         links: [
           { label: "GitHub", url: "https://github.com/vdfs89/InvestimentoDIO" },
@@ -1308,13 +1308,13 @@ const DADOS = {
       },
       {
         nome: "FLUENCYFORGE",
-        tags: ["EDTECH", "MULTI-AGENT"],
+        tags: ["EDTECH", "AI TUTOR"],
         flagship: false,
         categorias: ["ai"],
-        descricao: "Plataforma edtech de aprendizado de idiomas com agentes conversacionais, correção e progressão adaptativa.",
-        arquitetura: "Sistema multiagente com papéis de tutor, avaliador e planejador de currículo; pipeline de feedback estruturado por nível do aluno.",
-        stack: ["LangGraph", "FastAPI", "RAG", "Flutter"],
-        metricas: [{ k: "Status", v: "DESTAQUE" }],
+        descricao: "Tutor de inglês com IA: prática de conversação, correção gramatical instantânea, fala e gamificação.",
+        arquitetura: "Interface Streamlit sobre um backend FastAPI (endpoints de llm, estudo, tarefas e transcrição); cadeia LangChain sobre Groq com fallback para outros provedores; persistência no Supabase; transcrição Whisper e síntese de voz; mais de 400 testes e 13 workflows de CI.",
+        stack: ["Streamlit", "FastAPI", "LangChain", "Groq", "Whisper", "Supabase"],
+        metricas: [{ k: "Status", v: "PRIVADO" }],
         diagrama: null,
         links: [
           { label: "Live Demo", url: "https://fluencyforge.streamlit.app/", solid: true }
@@ -1341,9 +1341,9 @@ const DADOS = {
         tags: ["HEALTHCARE", "FULL-STACK"],
         flagship: false,
         categorias: ["fullstack"],
-        descricao: "Plataforma full-stack de suporte oncológico — acompanhamento de pacientes, dados clínicos e mobile.",
-        arquitetura: "Frontend web React, app mobile Flutter, API Node.js e serviços auxiliares em Python.",
-        stack: ["React", "Node.js", "Flutter", "Python"],
+        descricao: "Plataforma de IA clínica com rastreabilidade: model cards, linhagem de dados e trilha de auditoria encadeada por hash.",
+        arquitetura: "Backend FastAPI com modelos PyTorch e scikit-learn rastreados no MLflow, armazenamento em MongoDB, frontend em Next.js 15 e TypeScript e mais de 240 testes.",
+        stack: ["FastAPI", "Next.js", "TypeScript", "PyTorch", "MLflow"],
         metricas: [{ k: "Status", v: "2026" }],
         diagrama: null,
         links: [
@@ -1357,8 +1357,8 @@ const DADOS = {
         flagship: false,
         categorias: ["ai", "fullstack"],
         descricao: "Ferramentas de IA para carreira e freelas enviam dados sensíveis para nuvens de terceiros.",
-        arquitetura: "Dois modos isolados: um pipeline de carreira local em Ollama e um pipeline de freelas na nuvem, ambos orquestrados em LangGraph atrás do FastAPI.",
-        stack: ["LangGraph", "Ollama", "FastAPI", "Flutter"],
+        arquitetura: "Backend FastAPI com grafos de agentes em LangGraph, modelos locais no Ollama, recuperação com ChromaDB (RAG), cliente MCP, entrada de voz com Whisper, autenticação JWT e app Flutter; mais de 140 testes.",
+        stack: ["LangGraph", "Ollama", "ChromaDB", "FastAPI", "Flutter"],
         metricas: [{ k: "Status", v: "PRIVADO" }],
         diagrama: null,
         links: []
@@ -1379,15 +1379,18 @@ const DADOS = {
       },
       {
         nome: "HARMONIZ.AI",
-        tags: ["HEALTHTECH", "DADOS"],
+        tags: ["WINE", "RAG"],
         flagship: false,
-        categorias: ["pipeline"],
-        descricao: "Pipeline LLM para harmonização e enriquecimento de dados com validação automatizada em estágios.",
-        arquitetura: "Pipeline em estágios com extração, normalização LLM, validação baseada em regras e persistência auditável.",
-        stack: ["Python", "LLMs", "Data Engineering"],
+        categorias: ["ai"],
+        descricao: "Sommelier digital: RAG sobre um catálogo de 570 vinhos, com modos de chat, agente e juiz multi-LLM.",
+        arquitetura: "Base vetorial ChromaDB consultada via LangChain; agente com quatro ferramentas; modo juiz comparando GPT-4o-mini, Llama no Groq e Gemini (parcialmente funcional); interface Streamlit sobre um serviço FastAPI.",
+        stack: ["Python", "LangChain", "ChromaDB", "Streamlit", "FastAPI"],
         metricas: [{ k: "Status", v: "2026" }],
         diagrama: null,
-        links: [{ label: "GitHub", url: "#" }]
+        links: [
+          { label: "GitHub", url: "https://github.com/vdfs89/Harmoniz.AI" },
+          { label: "Demo", url: "https://harmonizai.streamlit.app/", solid: true }
+        ]
       },
       {
         nome: "RANKIUM SYSTEMS",
@@ -1431,8 +1434,8 @@ const DADOS = {
         flagship: false,
         categorias: ["fullstack"],
         descricao: "Sistema operacional para clínicas que conecta agenda, prontuário e fluxos assistidos por IA em um único fluxo.",
-        arquitetura: "App em Next.js e TypeScript com Tailwind, usando Supabase para autenticação e persistência, publicado na Vercel.",
-        stack: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+        arquitetura: "Frontend em Next.js 16 e TypeScript na Vercel; backend FastAPI; Supabase Postgres com row-level security por clínica; workflows n8n (lembretes por WhatsApp); copiloto RAG que valida as próprias citações; suporte a CID-10/11; log de auditoria imutável encadeado por hash; mais de 600 testes.",
+        stack: ["Next.js", "TypeScript", "FastAPI", "Supabase", "n8n"],
         metricas: [{ k: "Status", v: "PRIVADO" }],
         diagrama: null,
         links: [{ label: "Demo", url: "https://ai-clinic-os.vercel.app/", solid: true }]
@@ -1601,7 +1604,7 @@ const DADOS = {
     { nome: "4 projects published on DIO",                  cat: "projeto",      data: "2026", icone: "git" },
     { nome: "12 courses completed on LinkedIn Learning",     cat: "formacao",     data: "2026", icone: "clock" },
     { nome: "10 courses completed on Udemy",                 cat: "formacao",     data: "2026", icone: "clock" },
-    { nome: "MestreGrana in production [ LIVE ]",           cat: "projeto",      data: "2026", icone: "rocket" }
+    { nome: "MestreGrana com demo no ar [ LIVE ]",           cat: "projeto",      data: "2026", icone: "rocket" }
   ],
 
   filtrosConquistas: [
@@ -1626,7 +1629,7 @@ const DADOS = {
       {
         keywords: ["mestregrana", "flagship", "project", "projects", "portfolio"],
         resposta:
-          "The flagship project is MESTREGRANA [ PRODUCTION ] — a multi-agent financial advisor with LangGraph orchestration, multi-LLM judge for guardrails, RAG with embeddings, and a governance/auditing layer for responses. Other projects: Rankium Systems (multi-tenant B2B platform in production), FluencyForge (multi-agent edtech), Aether Oncology (healthcare full-stack), Harmoniz.AI (LLM pipeline), VITORIUM (MLOps for medical text) and Corpo em Ação (Flutter app). Check the Projects & Tech Stack section for details."
+          "O projeto principal é o MESTREGRANA [ DEMO NO AR ] — um assistente de finanças pessoais com chat e voz, relatórios e simulador de produtos. O cliente de LLM faz retry e fallback entre Groq, Gemini e OpenAI, e o app mantém um log de auditoria com segurança de dados voltada à LGPD. Outros projetos: Harmoniz.AI (sommelier RAG com ChromaDB), FluencyForge (tutor de inglês com IA, repositório privado), AIClinicOS (plataforma para clínicas com copiloto RAG), Rankium Systems (plataforma B2B multi-tenant), VektorWork (plataforma multiagente com privacidade em primeiro lugar), Aether Oncology (IA clínica com trilha de auditoria), VITORIUM (MLOps para texto médico) e Corpo em Ação (app Flutter). Veja a seção Projetos e Tech Stack para detalhes."
       },
       {
         keywords: ["stack", "technology", "technologies", "tool", "language", "framework", "tech"],
